@@ -2429,6 +2429,7 @@
           // Lazy load video source on demand
           const dataSrc = video.getAttribute("data-src");
           if (dataSrc && !video.getAttribute("src")) {
+            video.preload = "metadata";
             video.src = dataSrc;
             video.load();
           }
@@ -2448,6 +2449,7 @@
       activeVideos.forEach(video => {
         const dataSrc = video.getAttribute("data-src");
         if (dataSrc && !video.getAttribute("src")) {
+          video.preload = "metadata";
           video.src = dataSrc;
           video.load();
         }
